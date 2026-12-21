@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Damas ♥ Yanara</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="menu">
+    <h1>♛ Damas ♛</h1>
+    <div class="botones">
+      <button onclick="crearSala()">Crear sala y retar a Yanara</button>
+      <hr>
+      <input id="inputCodigo" placeholder="Código de sala" maxlength="6" style="text-transform:uppercase">
+      <button onclick="unirse()">Unirse</button>
+    </div>
+    <p id="mensaje"></p>
+  </div>
+
+  <div id="juego" style="display:none">
+    <div id="info">
+      Sala: <b id="codigoSala"></b> |
+      Eres: <b id="miColor"></b> |
+      Turno: <b id="turno"></b>
+      <button onclick="copiarEnlace()">Copiar enlace</button>
+      <button onclick="reiniciar()">Reiniciar</button>
+    </div>
+    <div id="layout">
+      <div id="tablero"></div>
+      <div id="panelChat">
+        <h3>💬 Chat</h3>
+        <div id="mensajes"></div>
+        <div id="chatInput">
+          <input id="textoChat" placeholder="Escribe un mensaje..." maxlength="200">
+          <button onclick="enviarChat()">Enviar</button>
+        </div>
+      </div>
+    </div>
+    <p id="estado"></p>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
