@@ -137,10 +137,12 @@ function crearTableroHTML() {
     tableroHTML[f] = [];
     for (let c = 0; c < 8; c++) {
       const div = document.createElement('div');
-      const ff = miColor === 'negro' ? 7 - f : f;
-      const cc = miColor === 'negro' ? 7 - c : c;
-      div.className = 'casilla ' + ((ff + cc) % 2 === 0 ? 'clara' : 'oscura');
-      div.onclick = () => clickCasilla(ff, cc);
+      // Coordenadas visuales (para el color de la casilla)
+      const vf = miColor === 'negro' ? 7 - f : f;
+      const vc = miColor === 'negro' ? 7 - c : c;
+      div.className = 'casilla ' + ((vf + vc) % 2 === 0 ? 'clara' : 'oscura');
+      // IMPORTANTE: el clic usa las coordenadas REALES (f, c), no las visuales
+      div.onclick = () => clickCasilla(f, c);
       cont.appendChild(div);
       tableroHTML[f][c] = div;
     }
